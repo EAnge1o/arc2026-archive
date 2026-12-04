@@ -1,0 +1,26 @@
+--- upstream/ref/duck-harness/tufa-arc-agi-framework/src/taaf/competition_arcade.py
++++ ours/src/arc3/tufa-arc-agi-framework/src/taaf/competition_arcade.py
+@@ -158,14 +158,22 @@
+         host: str = DEFAULT_HOST,
+         port: int = 0,
+         clone_prefix: str = DEFAULT_CLONE_PREFIX,
++        environments_dir: str = taaf.game_api._AUTO_ENV_DIR,
+     ) -> CompetitionArcadeServer:
+-        """Expose 110 cloned official games for the submission-shaped benchmark."""
++        """Expose 110 cloned official games for the submission-shaped benchmark.
++
++        ``environments_dir`` is forwarded to the offline ``arc_agi.Arcade`` the
++        server hosts. It must be an explicit path outside a worker deployment:
++        the ``"__auto__"`` sentinel resolves offline env files that are not
++        bundled in this build.
++        """
+         return cls(
+             game_ids=official_game_ids(),
+             total_runs=OFFICIAL_110_RUN_COUNT,
+             clone_prefix=clone_prefix,
+             host=host,
+             port=port,
++            environments_dir=environments_dir,
+         )
+ 
+     @property

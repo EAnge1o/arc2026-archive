@@ -1,0 +1,428 @@
+--- upstream/ref/duck-harness/tufa-arc-agi-framework/src/taaf/game_api.py
++++ ours/src/arc3/tufa-arc-agi-framework/src/taaf/game_api.py
+@@ -6,13 +6,17 @@
+ from __future__ import annotations
+ 
+ import copy
++import json
+ import logging
+ import math
+ import os
+ import sys
+ import threading
++import time
+ import warnings
+ from dataclasses import asdict, dataclass, field
++from datetime import datetime, timezone
++from pathlib import Path
+ from typing import Any
+ 
+ import arc_agi
+@@ -20,26 +24,48 @@
+ 
+ from taaf.game import Game, GameState, RunSession
+ 
+-# ``environments_dir = _AUTO_ENV_DIR`` was the sentinel for offline env
+-# files bundled with a worker deployment. Those files are not shipped in
+-# this build, so ``__auto__`` is rejected; pass an explicit path or run
+-# against the live competition Arcade.
++# ``environments_dir = _AUTO_ENV_DIR`` is the sentinel for offline env
++# files bundled with a worker deployment. Upstream rejects the sentinel
++# because it ships without the re-arc-3 snapshot; this fork bundles
++# re-arc-3 (190 offline games), so the sentinel is resolved again.
+ _AUTO_ENV_DIR = "__auto__"
+ 
+ 
+ def _resolve_environments_dir(value: str) -> str:
+-    """Resolve an explicit env-files dir, or reject the ``__auto__`` sentinel.
+-
+-    The ``__auto__`` mode used to locate offline env files bundled with a
+-    worker deployment, which are not shipped in this build. Live competition
+-    Arcades pass ``environments_dir=""`` and never reach this branch; offline
+-    play now requires an explicit ``environments_dir``.
++    """Resolve the ``__auto__`` sentinel to the bundled re-arc env-files dir.
++
++    ``re_arc`` is imported lazily so the package stays importable in
++    deployments that ship without the re-arc-3 snapshot (the Kaggle share
++    bundle), which only ever run against a live competition Arcade.
++
++    Upstream raises for ``__auto__`` unconditionally ("not bundled in this
++    build"). This fork restores the older resolution because the offline
++    game catalog is part of the deployment, which is what makes a local
++    (non-submission) Save & Run possible at all.
+     """
+     if value == _AUTO_ENV_DIR:
++        # Preferred: the re_arc package is importable because the deployment
++        # bundled re-arc-3 and put its src/ on sys.path.
++        try:
++            import re_arc
++        except Exception:
++            re_arc = None  # noqa: N806
++        if re_arc is not None:
++            candidate = Path(re_arc.__file__).resolve().parent / "environment_files"
++            if candidate.is_dir():
++                return str(candidate)
++        # Fallback: scan sys.path for a re_arc/environment_files directory.
++        for entry in list(sys.path):
++            try:
++                candidate = Path(entry) / "re_arc" / "environment_files"
++            except Exception:
++                continue
++            if candidate.is_dir():
++                return str(candidate)
+         raise RuntimeError(
+-            "Offline env files (the '__auto__' mode) are not bundled in this build. "
+-            "Run against the live competition Arcade, or pass an explicit "
+-            "environments_dir."
++            "Offline env files (the '__auto__' mode) need the re_arc package. "
++            "Bundle re-arc-3 with the deployment, run against the live "
++            "competition Arcade, or pass an explicit environments_dir."
+         )
+     return value
+ 
+@@ -55,15 +81,101 @@
+ # disables propagation — raising the level here is the only handle.
+ logging.getLogger("arc_agi.scorecard").setLevel(logging.WARNING)
+ 
++_COMPETITION_CARD_ENV = "TAAF_COMPETITION_CARD_FILE"
++_HEARTBEAT_STOP_TIMEOUT_S = 30.0
++_RESUME_RESET_ATTEMPTS = 3
++_RESUME_RESET_DELAY_S = 5.0
++
++
++def _now_iso() -> str:
++    return datetime.now(timezone.utc).isoformat()
++
++
++def _competition_card_paths() -> tuple[Path, Path, Path]:
++    """Return (card handoff, agent state, heartbeat-stopped ack) paths."""
++    explicit = os.environ.get(_COMPETITION_CARD_ENV, "").strip()
++    if explicit:
++        card = Path(explicit)
++    else:
++        work = os.environ.get("TAAF_KAGGLE_WORKING_DIR", "").strip()
++        card = (
++            Path(work) / "competition_scorecard.json"
++            if work
++            else Path("/kaggle/working/competition_scorecard.json")
++        )
++    return (
++        card,
++        card.with_name(f"{card.stem}.agent.json"),
++        card.with_name(f"{card.stem}.heartbeat-stopped.json"),
++    )
++
++
++def _read_json_file(path: Path) -> dict[str, object] | None:
++    try:
++        data = json.loads(path.read_text(encoding="utf-8"))
++    except (OSError, ValueError):
++        return None
++    return data if isinstance(data, dict) else None
++
++
++def _write_json_file(path: Path, data: dict[str, object]) -> None:
++    path.parent.mkdir(parents=True, exist_ok=True)
++    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
++    tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++    os.replace(tmp, path)
++
++
++def _agent_state(path: Path, card_id: str) -> str | None:
++    data = _read_json_file(path)
++    if not data or data.get("card_id") != card_id:
++        return None
++    state = data.get("state")
++    return str(state) if state is not None else None
++
++
++def _wait_for_card_file(path: Path, timeout_s: float) -> dict[str, object] | None:
++    deadline = time.monotonic() + timeout_s
++    while time.monotonic() < deadline:
++        data = _read_json_file(path)
++        if data and data.get("card_id"):
++            return data
++        time.sleep(1.0)
++    return None
++
++
++def _wait_for_state(path: Path, card_id: str, state: str, timeout_s: float) -> bool:
++    deadline = time.monotonic() + timeout_s
++    while time.monotonic() < deadline:
++        if _agent_state(path, card_id) == state:
++            return True
++        time.sleep(0.25)
++    return False
++
++
++def _same_game(left: str, right: str) -> bool:
++    return left == right or left.split("-", 1)[0] == right.split("-", 1)[0]
++
+ 
+ @dataclass
+ class _CompetitionScorecard:
+-    """Shared one-scorecard lifecycle for competition-mode Arcades."""
++    """Shared one-scorecard lifecycle for competition-mode Arcades.
++
++    ADR-0024: the heartbeat may have opened the only competition card during
++    the model load. Competition mode rejects a second open with HTTP 409, so
++    the agent adopts the heartbeat's card (and the heartbeat's game/guid).
++    """
+ 
+     arcade: arc_agi.Arcade
+     scorecard_id: str | None = None
+     active_runs: int = 0
+     closed: bool = False
++    resume_game_id: str | None = None
++    resume_guid: str | None = None
++    card_path: Path | None = None
++    agent_path: Path | None = None
++    stopped_path: Path | None = None
++    _agent_signalled: bool = False
++    adopted_from_heartbeat: bool = False
+     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+ 
+     def open_run(self) -> str:
+@@ -71,10 +183,119 @@
+             if self.closed:
+                 raise RuntimeError("competition scorecard is already closed")
+             if self.scorecard_id is None:
+-                self.scorecard_id = self.arcade.create_scorecard()
++                self._adopt_or_create()
+             assert self.scorecard_id is not None
++            if not self._agent_signalled:
++                assert self.agent_path is not None
++                _write_json_file(
++                    self.agent_path,
++                    {
++                        "card_id": self.scorecard_id,
++                        "state": "agent_active",
++                        "updated_at": _now_iso(),
++                    },
++                )
++                self._agent_signalled = True
++                # Let the heartbeat notice the stop flag and finish any reset
++                # already in flight before the solver touches the game.
++                if self.adopted_from_heartbeat and self.stopped_path is not None:
++                    _wait_for_state(
++                        self.stopped_path,
++                        self.scorecard_id,
++                        "stopped",
++                        _HEARTBEAT_STOP_TIMEOUT_S,
++                    )
++                    # The heartbeat publishes its game guid after creating the
++                    # environment. Refresh after the stop ack so the first
++                    # solver reset resumes that exact guid instead of racing a
++                    # duplicate ``make``.
++                    self._refresh_handoff()
+             self.active_runs += 1
+             return self.scorecard_id
++
++    def _adopt_or_create(self) -> None:
++        """Adopt the heartbeat's card, or open the card if we won the race."""
++        card_path, agent_path, stopped_path = _competition_card_paths()
++        self.card_path, self.agent_path, self.stopped_path = card_path, agent_path, stopped_path
++
++        handoff = _read_json_file(card_path)
++        if handoff is not None:
++            card_id = handoff.get("card_id")
++            if card_id:
++                state = _agent_state(agent_path, str(card_id))
++                if state != "closed":
++                    self._adopt(
++                        str(card_id),
++                        handoff,
++                        adopted_from_heartbeat=handoff.get("owner") == "heartbeat",
++                    )
++                    return
++
++        try:
++            card_id = self.arcade.create_scorecard()
++        except Exception as exc:  # noqa: BLE001
++            _ARCADE_LOGGER.warning(
++                "competition scorecard open failed (%s); waiting for heartbeat handoff", exc
++            )
++            handoff = _wait_for_card_file(card_path, 60.0)
++            if handoff is None or not handoff.get("card_id"):
++                raise
++            self._adopt(
++                str(handoff["card_id"]),
++                handoff,
++                adopted_from_heartbeat=handoff.get("owner") == "heartbeat",
++            )
++            return
++
++        self.scorecard_id = str(card_id)
++        _write_json_file(
++            card_path,
++            {
++                "card_id": self.scorecard_id,
++                "owner": "agent",
++                "created_at": _now_iso(),
++                "updated_at": _now_iso(),
++            },
++        )
++
++    def _adopt(
++        self,
++        card_id: str,
++        handoff: dict[str, object],
++        *,
++        adopted_from_heartbeat: bool,
++    ) -> None:
++        self.scorecard_id = card_id
++        self.adopted_from_heartbeat = adopted_from_heartbeat
++        game_id = handoff.get("game_id")
++        guid = handoff.get("guid")
++        self.resume_game_id = str(game_id) if game_id else None
++        self.resume_guid = str(guid) if guid else None
++        _ARCADE_LOGGER.warning(
++            "adopted competition scorecard %s from heartbeat (game=%s guid=%s)",
++            card_id,
++            self.resume_game_id,
++            self.resume_guid,
++        )
++
++    def _refresh_handoff(self) -> None:
++        if self.card_path is None or self.scorecard_id is None:
++            return
++        handoff = _read_json_file(self.card_path)
++        if not handoff or str(handoff.get("card_id")) != self.scorecard_id:
++            return
++        game_id = handoff.get("game_id")
++        guid = handoff.get("guid")
++        if game_id and guid:
++            self.resume_game_id = str(game_id)
++            self.resume_guid = str(guid)
++
++    def resume_for(self, game_id: str) -> str | None:
++        """Return the heartbeat guid when ``game_id`` is its already-started game."""
++        with self._lock:
++            if not self.resume_game_id or not self.resume_guid:
++                return None
++            return self.resume_guid if _same_game(self.resume_game_id, game_id) else None
+ 
+     def finish_run(self) -> arc_agi.EnvironmentScorecard | None:
+         with self._lock:
+@@ -84,7 +305,65 @@
+             if self.active_runs > 0:
+                 return None
+             self.closed = True
+-            return self.arcade.close_scorecard(self.scorecard_id)
++            try:
++                return self.arcade.close_scorecard(self.scorecard_id)
++            finally:
++                if self.agent_path is not None:
++                    try:
++                        _write_json_file(
++                            self.agent_path,
++                            {
++                                "card_id": self.scorecard_id,
++                                "state": "closed",
++                                "updated_at": _now_iso(),
++                            },
++                        )
++                    except OSError:
++                        pass
++
++
++def _make_resumed_remote_wrapper(arcade: arc_agi.Arcade, game_id: str, guid: str, scorecard_id: str) -> Any:
++    """Client wrapper for a game the heartbeat already reset (ADR-0024).
++
++    Competition mode refuses ``make`` for a game that already has an
++    environment on the card. Reusing the heartbeat's guid keeps the game in
++    the scorecard (and its reset history) while letting the solver continue.
++    """
++    from arc_agi.remote_wrapper import RemoteEnvironmentWrapper  # noqa: PLC0415
++
++    info = next(
++        (env for env in arcade.available_environments if _same_game(env.game_id, game_id)),
++        None,
++    )
++    if info is None:
++        raise RuntimeError(f"cannot resume {game_id!r}: not in Arcade.available_environments")
++
++    class _ResumedRemoteEnvironmentWrapper(RemoteEnvironmentWrapper):
++        def __init__(self, *args: Any, resume_guid: str, **kwargs: Any) -> None:
++            self._resume_guid = resume_guid
++            super().__init__(*args, **kwargs)
++
++        def reset(self) -> Any:
++            self._guid = self._resume_guid
++            return super().reset()
++
++    session = getattr(arcade, "_session", None)
++    cookie_lock = getattr(arcade, "_cookie_lock", None)
++    return _ResumedRemoteEnvironmentWrapper(
++        base_url=arcade.arc_base_url,
++        environment_info=info,
++        arc_api_key=arcade.arc_api_key,
++        logger=arcade.logger,
++        scorecard_id=scorecard_id,
++        save_recording=False,
++        include_frame_data=True,
++        recordings_dir=arcade.recordings_dir,
++        scorecard_manager=None,
++        renderer=None,
++        master_cookie_jar=session.cookies if session is not None else None,
++        cookie_lock=cookie_lock,
++        resume_guid=guid,
++    )
+ 
+ 
+ @dataclass(frozen=True)
+@@ -167,7 +446,9 @@
+                 # Lazy import avoids a game_api <-> competition_arcade cycle.
+                 from taaf import competition_arcade  # noqa: PLC0415
+ 
+-                server = competition_arcade.CompetitionArcadeServer.official_110().start()
++                server = competition_arcade.CompetitionArcadeServer.official_110(
++                    environments_dir=spec.environments_dir,
++                ).start()
+                 session.register_closeable(server)
+                 return arc_agi.Arcade(
+                     operation_mode=arc_agi.OperationMode.COMPETITION,
+@@ -201,12 +482,42 @@
+             # sharing the Arcade's default scorecard.
+             self._scorecard_id = arcade.create_scorecard()
+ 
++        resume_guid = (
++            competition_scorecard.resume_for(self.env_name)
++            if competition_scorecard is not None
++            else None
++        )
+         try:
+-            env = arcade.make(self.env_name, scorecard_id=self._scorecard_id)
++            if resume_guid is not None:
++                env = _make_resumed_remote_wrapper(
++                    arcade, self.env_name, resume_guid, self._scorecard_id
++                )
++            else:
++                env = arcade.make(self.env_name, scorecard_id=self._scorecard_id)
+         except Exception:
+             if competition_scorecard is not None and scorecard_opened:
+                 competition_scorecard.finish_run()
+             raise
++        if resume_guid is not None and env is not None and env.observation_space is None:
++            # Resuming the heartbeat's guid is the only legal way into this
++            # game (competition mode refuses a second `make`), so a single
++            # lost RESET must not abandon it: the heartbeat may still have a
++            # reset in flight, or the gateway may return a transient 5xx.
++            for attempt in range(1, _RESUME_RESET_ATTEMPTS + 1):
++                _ARCADE_LOGGER.warning(
++                    "resume of %s (guid=%s) returned no frame; reset retry %d/%d",
++                    self.env_name,
++                    resume_guid,
++                    attempt,
++                    _RESUME_RESET_ATTEMPTS,
++                )
++                time.sleep(_RESUME_RESET_DELAY_S)
++                try:
++                    env.reset()
++                except Exception:
++                    continue
++                if env.observation_space is not None:
++                    break
+         if env is None:
+             if competition_scorecard is not None and scorecard_opened:
+                 competition_scorecard.finish_run()

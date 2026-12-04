@@ -1,0 +1,10 @@
+{
+  "symmetry_color": {
+    "outputs": 1,
+    "same_shape": 1
+  },
+  "recolor_by_rank": {
+    "outputs": 1,
+    "no_prediction": 1
+  }
+}

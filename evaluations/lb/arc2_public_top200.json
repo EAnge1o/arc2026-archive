@@ -1,0 +1,1205 @@
+{
+  "submissions": [
+    {
+      "team_id": 16756524,
+      "team_name": "Tufa Labs",
+      "submission_date": "2026-10-20T06:41:01.003333300Z",
+      "score": "88.06"
+    },
+    {
+      "team_id": 15501171,
+      "team_name": "Yi-Chia Chen",
+      "submission_date": "2026-10-20T19:00:18.710Z",
+      "score": "84.72"
+    },
+    {
+      "team_id": 15789060,
+      "team_name": "rabbithole",
+      "submission_date": "2026-10-20T14:07:20.353333300Z",
+      "score": "80.83"
+    },
+    {
+      "team_id": 15486939,
+      "team_name": "nvbanana",
+      "submission_date": "2026-10-20T22:06:01.770Z",
+      "score": "79.72"
+    },
+    {
+      "team_id": 16373916,
+      "team_name": "Majkel1337",
+      "submission_date": "2026-10-20T21:51:09.526666700Z",
+      "score": "75.56"
+    },
+    {
+      "team_id": 16671221,
+      "team_name": "ALbert RUehlman",
+      "submission_date": "2026-10-21T11:21:26.550Z",
+      "score": "72.64"
+    },
+    {
+      "team_id": 16297545,
+      "team_name": "ｶﾎｳｼｭｳｾｲ",
+      "submission_date": "2026-10-20T15:08:43.933333300Z",
+      "score": "72.50"
+    },
+    {
+      "team_id": 16768245,
+      "team_name": "_hans",
+      "submission_date": "2026-10-19T15:12:41.973333300Z",
+      "score": "71.81"
+    },
+    {
+      "team_id": 16559402,
+      "team_name": "Domdolus Tolus",
+      "submission_date": "2026-10-20T00:01:55.476666700Z",
+      "score": "71.53"
+    },
+    {
+      "team_id": 16461211,
+      "team_name": "Dawid Kopiczko",
+      "submission_date": "2026-10-20T00:02:02.103333300Z",
+      "score": "70.83"
+    },
+    {
+      "team_id": 16095234,
+      "team_name": "Youssef Nader",
+      "submission_date": "2026-10-20T10:29:41.973333300Z",
+      "score": "70.56"
+    },
+    {
+      "team_id": 15526034,
+      "team_name": "ARC Raiders",
+      "submission_date": "2026-10-19T17:07:11.813333300Z",
+      "score": "68.33"
+    },
+    {
+      "team_id": 16442485,
+      "team_name": "Sakayori Lab",
+      "submission_date": "2026-10-19T23:34:32.370Z",
+      "score": "68.06"
+    },
+    {
+      "team_id": 16505371,
+      "team_name": "guoqin gu",
+      "submission_date": "2026-10-20T11:34:50.416666700Z",
+      "score": "67.50"
+    },
+    {
+      "team_id": 16513754,
+      "team_name": "mikelou1",
+      "submission_date": "2026-10-20T06:16:48.013333300Z",
+      "score": "66.39"
+    },
+    {
+      "team_id": 15938245,
+      "team_name": "NguyenThanhNhan",
+      "submission_date": "2026-10-21T09:35:33.323333300Z",
+      "score": "65.97"
+    },
+    {
+      "team_id": 16684035,
+      "team_name": "ibyyue",
+      "submission_date": "2026-10-20T00:15:41.613333300Z",
+      "score": "65.56"
+    },
+    {
+      "team_id": 17077331,
+      "team_name": "artificialagencylab.com",
+      "submission_date": "2026-10-20T18:19:45.813333300Z",
+      "score": "65.56"
+    },
+    {
+      "team_id": 16815011,
+      "team_name": "大阪公立大学 shiiin9",
+      "submission_date": "2026-10-20T17:39:20.353333300Z",
+      "score": "65.56"
+    },
+    {
+      "team_id": 17017585,
+      "team_name": "matu997",
+      "submission_date": "2026-10-20T09:10:07.973333300Z",
+      "score": "64.31"
+    },
+    {
+      "team_id": 17037977,
+      "team_name": "Enes Kulak",
+      "submission_date": "2026-10-20T20:46:57.473333300Z",
+      "score": "63.61"
+    },
+    {
+      "team_id": 16942017,
+      "team_name": "okiek",
+      "submission_date": "2026-10-20T09:06:33.650Z",
+      "score": "63.47"
+    },
+    {
+      "team_id": 15601881,
+      "team_name": "Flying Pandas",
+      "submission_date": "2026-10-20T19:36:38.783333300Z",
+      "score": "63.06"
+    },
+    {
+      "team_id": 16797706,
+      "team_name": "ARCward Intelligence",
+      "submission_date": "2026-10-19T22:29:43.960Z",
+      "score": "60.69"
+    },
+    {
+      "team_id": 16153654,
+      "team_name": "mtg",
+      "submission_date": "2026-10-20T08:12:39.026666700Z",
+      "score": "59.17"
+    },
+    {
+      "team_id": 16761662,
+      "team_name": "Kajetan Schweighofer",
+      "submission_date": "2026-10-20T23:48:28.933333300Z",
+      "score": "58.19"
+    },
+    {
+      "team_id": 15607618,
+      "team_name": "Daniel Franzen",
+      "submission_date": "2026-10-19T22:47:22.613333300Z",
+      "score": "57.64"
+    },
+    {
+      "team_id": 17054447,
+      "team_name": "Lashen Learning",
+      "submission_date": "2026-10-20T11:00:02.586666700Z",
+      "score": "56.81"
+    },
+    {
+      "team_id": 17021430,
+      "team_name": "Ravi Teja Chilakala",
+      "submission_date": "2026-10-20T20:50:12.323333300Z",
+      "score": "55.97"
+    },
+    {
+      "team_id": 17030687,
+      "team_name": "masspeaks",
+      "submission_date": "2026-10-20T10:28:28.473333300Z",
+      "score": "55.83"
+    },
+    {
+      "team_id": 16985343,
+      "team_name": "Arhan canli",
+      "submission_date": "2026-10-20T00:00:04.636666700Z",
+      "score": "52.50"
+    },
+    {
+      "team_id": 16532134,
+      "team_name": "Yanming (Owen) Dong",
+      "submission_date": "2026-10-20T17:28:16.756666700Z",
+      "score": "51.25"
+    },
+    {
+      "team_id": 16616584,
+      "team_name": "yuritosci",
+      "submission_date": "2026-10-19T21:39:51.746666700Z",
+      "score": "50.56"
+    },
+    {
+      "team_id": 15648732,
+      "team_name": "Khaotic Sethesis",
+      "submission_date": "2026-10-20T23:43:01.843333300Z",
+      "score": "50.14"
+    },
+    {
+      "team_id": 16600664,
+      "team_name": "Nguyen",
+      "submission_date": "2026-10-21T05:55:18.173333300Z",
+      "score": "50.14"
+    },
+    {
+      "team_id": 17101761,
+      "team_name": "codjjj",
+      "submission_date": "2026-10-20T00:12:33.146666700Z",
+      "score": "49.86"
+    },
+    {
+      "team_id": 16987610,
+      "team_name": "Charles Ran",
+      "submission_date": "2026-10-20T17:25:48.786666700Z",
+      "score": "48.61"
+    },
+    {
+      "team_id": 16558875,
+      "team_name": "Trian",
+      "submission_date": "2026-10-20T21:40:16.020Z",
+      "score": "46.53"
+    },
+    {
+      "team_id": 15796569,
+      "team_name": "Aneesh & Yash",
+      "submission_date": "2026-10-17T23:28:28.833333300Z",
+      "score": "45.97"
+    },
+    {
+      "team_id": 17019785,
+      "team_name": "fshindo",
+      "submission_date": "2026-10-20T19:23:33.160Z",
+      "score": "45.83"
+    },
+    {
+      "team_id": 16893334,
+      "team_name": "Anil Thomas",
+      "submission_date": "2026-10-19T23:59:16.126666700Z",
+      "score": "45.14"
+    },
+    {
+      "team_id": 16766086,
+      "team_name": "nvnn",
+      "submission_date": "2026-10-20T00:04:16.823333300Z",
+      "score": "45.00"
+    },
+    {
+      "team_id": 17064172,
+      "team_name": "Sunstone North Lab",
+      "submission_date": "2026-10-20T01:46:22.083333300Z",
+      "score": "44.58"
+    },
+    {
+      "team_id": 16899260,
+      "team_name": "Ali Shirvani",
+      "submission_date": "2026-10-19T20:02:54.293333300Z",
+      "score": "44.58"
+    },
+    {
+      "team_id": 16569125,
+      "team_name": "復活の混テキスト",
+      "submission_date": "2026-10-20T17:31:07.040Z",
+      "score": "44.44"
+    },
+    {
+      "team_id": 15618366,
+      "team_name": "Hiểu Vy",
+      "submission_date": "2026-10-20T18:21:25.590Z",
+      "score": "44.03"
+    },
+    {
+      "team_id": 17034545,
+      "team_name": "Ryo Takaki",
+      "submission_date": "2026-10-19T14:02:53.040Z",
+      "score": "43.47"
+    },
+    {
+      "team_id": 16915387,
+      "team_name": "XIAO MA",
+      "submission_date": "2026-10-20T00:00:58.110Z",
+      "score": "43.06"
+    },
+    {
+      "team_id": 16540266,
+      "team_name": "Daewoo Myoung",
+      "submission_date": "2026-10-20T00:02:49.970Z",
+      "score": "42.92"
+    },
+    {
+      "team_id": 17078907,
+      "team_name": "Varstern 6037",
+      "submission_date": "2026-10-20T03:33:36.730Z",
+      "score": "42.36"
+    },
+    {
+      "team_id": 16781837,
+      "team_name": "Sam-wiz",
+      "submission_date": "2026-10-18T05:40:04.066666700Z",
+      "score": "41.81"
+    },
+    {
+      "team_id": 15596748,
+      "team_name": "Hira Norm",
+      "submission_date": "2026-10-20T00:34:47.600Z",
+      "score": "41.67"
+    },
+    {
+      "team_id": 16936050,
+      "team_name": "D Chakraborty",
+      "submission_date": "2026-10-20T00:04:32.416666700Z",
+      "score": "41.25"
+    },
+    {
+      "team_id": 15580691,
+      "team_name": "Ueddy",
+      "submission_date": "2026-10-19T12:06:11.723333300Z",
+      "score": "40.83"
+    },
+    {
+      "team_id": 17029762,
+      "team_name": "Pranav Aggarwal",
+      "submission_date": "2026-10-19T17:02:35.296666700Z",
+      "score": "40.56"
+    },
+    {
+      "team_id": 17026534,
+      "team_name": "kibuna",
+      "submission_date": "2026-10-20T03:20:12.363333300Z",
+      "score": "40.56"
+    },
+    {
+      "team_id": 16994220,
+      "team_name": "Toshiki Narushima",
+      "submission_date": "2026-10-12T07:13:52.096666700Z",
+      "score": "40.14"
+    },
+    {
+      "team_id": 17052013,
+      "team_name": "Lee Minseung",
+      "submission_date": "2026-10-12T03:22:46.700Z",
+      "score": "40.00"
+    },
+    {
+      "team_id": 17084199,
+      "team_name": "Dolphy Aggarwal",
+      "submission_date": "2026-10-19T16:50:49.940Z",
+      "score": "39.72"
+    },
+    {
+      "team_id": 17023174,
+      "team_name": "ARC Mutants",
+      "submission_date": "2026-10-20T00:06:53.446666700Z",
+      "score": "39.31"
+    },
+    {
+      "team_id": 17023569,
+      "team_name": "yukichi0403",
+      "submission_date": "2026-10-20T15:26:47.316666700Z",
+      "score": "38.75"
+    },
+    {
+      "team_id": 16432786,
+      "team_name": "Gladstone025",
+      "submission_date": "2026-10-20T07:18:00.870Z",
+      "score": "38.33"
+    },
+    {
+      "team_id": 16838707,
+      "team_name": "Sho Okiyama M.D., Aillis CEO",
+      "submission_date": "2026-10-20T00:00:01.716666700Z",
+      "score": "37.78"
+    },
+    {
+      "team_id": 16745035,
+      "team_name": "JLShen025",
+      "submission_date": "2026-10-20T14:44:38.043333300Z",
+      "score": "37.64"
+    },
+    {
+      "team_id": 16945216,
+      "team_name": "めめっち",
+      "submission_date": "2026-10-19T13:22:19.370Z",
+      "score": "37.64"
+    },
+    {
+      "team_id": 15630222,
+      "team_name": "Laureano Arcanio",
+      "submission_date": "2026-10-20T02:39:23.326666700Z",
+      "score": "37.50"
+    },
+    {
+      "team_id": 16794268,
+      "team_name": "katlun",
+      "submission_date": "2026-10-20T21:16:58.980Z",
+      "score": "37.50"
+    },
+    {
+      "team_id": 15522728,
+      "team_name": "Junhua Yang",
+      "submission_date": "2026-10-19T20:04:51.373333300Z",
+      "score": "37.22"
+    },
+    {
+      "team_id": 16883591,
+      "team_name": "Sajad Goudarzi",
+      "submission_date": "2026-10-20T22:46:23.050Z",
+      "score": "37.08"
+    },
+    {
+      "team_id": 16586006,
+      "team_name": "Something AI Related",
+      "submission_date": "2026-10-20T21:03:18.883333300Z",
+      "score": "37.08"
+    },
+    {
+      "team_id": 16072728,
+      "team_name": "Emre Cirak",
+      "submission_date": "2026-10-16T12:33:14.633333300Z",
+      "score": "36.94"
+    },
+    {
+      "team_id": 17021025,
+      "team_name": "mrkmakr",
+      "submission_date": "2026-10-20T12:02:41.790Z",
+      "score": "36.67"
+    },
+    {
+      "team_id": 16579767,
+      "team_name": "Alumek",
+      "submission_date": "2026-10-20T16:07:03.510Z",
+      "score": "36.53"
+    },
+    {
+      "team_id": 15487512,
+      "team_name": "Md Boktiar Mahbub Murad",
+      "submission_date": "2026-10-20T06:24:01.346666700Z",
+      "score": "36.53"
+    },
+    {
+      "team_id": 16799366,
+      "team_name": "thisray",
+      "submission_date": "2026-10-20T10:54:21.160Z",
+      "score": "36.39"
+    },
+    {
+      "team_id": 17040175,
+      "team_name": "Eshaan Mistry",
+      "submission_date": "2026-10-20T00:02:06.343333300Z",
+      "score": "36.39"
+    },
+    {
+      "team_id": 17125820,
+      "team_name": "Tatu Helander",
+      "submission_date": "2026-10-20T04:27:00.616666700Z",
+      "score": "36.39"
+    },
+    {
+      "team_id": 16541521,
+      "team_name": "AI Winter",
+      "submission_date": "2026-10-11T22:12:24.913333300Z",
+      "score": "36.25"
+    },
+    {
+      "team_id": 17037471,
+      "team_name": "Nhan Duc Nguyen",
+      "submission_date": "2026-10-19T15:38:27.063333300Z",
+      "score": "36.25"
+    },
+    {
+      "team_id": 17059100,
+      "team_name": "monsaraida",
+      "submission_date": "2026-10-20T17:49:36.553333300Z",
+      "score": "36.11"
+    },
+    {
+      "team_id": 16946309,
+      "team_name": "Madhvansh Atul Choksi",
+      "submission_date": "2026-10-15T19:20:44.880Z",
+      "score": "35.83"
+    },
+    {
+      "team_id": 17024434,
+      "team_name": "carbonapi",
+      "submission_date": "2026-10-20T00:17:00.740Z",
+      "score": "35.56"
+    },
+    {
+      "team_id": 16001787,
+      "team_name": "Kenj",
+      "submission_date": "2026-10-17T19:13:36.936666700Z",
+      "score": "35.42"
+    },
+    {
+      "team_id": 15552544,
+      "team_name": "Komil Parmar",
+      "submission_date": "2026-10-17T00:01:29.653333300Z",
+      "score": "35.42"
+    },
+    {
+      "team_id": 17038960,
+      "team_name": "Chenhao Wu",
+      "submission_date": "2026-10-20T20:20:38.950Z",
+      "score": "35.28"
+    },
+    {
+      "team_id": 16809131,
+      "team_name": "ИТМОНЯ AI B2B 67 SaaS",
+      "submission_date": "2026-10-18T03:55:04.333333300Z",
+      "score": "35.14"
+    },
+    {
+      "team_id": 16410256,
+      "team_name": "griddy for grids",
+      "submission_date": "2026-10-19T22:33:15.323333300Z",
+      "score": "34.86"
+    },
+    {
+      "team_id": 16774511,
+      "team_name": "intern",
+      "submission_date": "2026-10-20T02:34:10.046666700Z",
+      "score": "34.86"
+    },
+    {
+      "team_id": 16260837,
+      "team_name": "Hack2Publish",
+      "submission_date": "2026-10-19T23:32:24.653333300Z",
+      "score": "34.58"
+    },
+    {
+      "team_id": 15590185,
+      "team_name": "Ramesh Arvind",
+      "submission_date": "2026-10-17T07:23:49.333333300Z",
+      "score": "34.44"
+    },
+    {
+      "team_id": 15498948,
+      "team_name": "kusui26",
+      "submission_date": "2026-10-19T23:22:23.110Z",
+      "score": "34.44"
+    },
+    {
+      "team_id": 16815485,
+      "team_name": "Kris Dreemurr",
+      "submission_date": "2026-10-19T20:21:01.400Z",
+      "score": "34.31"
+    },
+    {
+      "team_id": 16926865,
+      "team_name": "Galaxy A55",
+      "submission_date": "2026-10-20T00:26:33.053333300Z",
+      "score": "34.17"
+    },
+    {
+      "team_id": 15488180,
+      "team_name": "iga",
+      "submission_date": "2026-10-16T08:15:42.693333300Z",
+      "score": "34.03"
+    },
+    {
+      "team_id": 16385075,
+      "team_name": "ctree4113",
+      "submission_date": "2026-10-20T00:00:36.470Z",
+      "score": "34.03"
+    },
+    {
+      "team_id": 15523577,
+      "team_name": "Team BlackBox",
+      "submission_date": "2026-10-20T18:59:13.673333300Z",
+      "score": "33.89"
+    },
+    {
+      "team_id": 15486728,
+      "team_name": "Mithil A Vakde",
+      "submission_date": "2026-10-11T23:47:06.970Z",
+      "score": "33.89"
+    },
+    {
+      "team_id": 16876880,
+      "team_name": "cyzhao",
+      "submission_date": "2026-10-19T00:02:36.966666700Z",
+      "score": "33.89"
+    },
+    {
+      "team_id": 17019051,
+      "team_name": "Koumei Maki",
+      "submission_date": "2026-10-19T08:37:50.740Z",
+      "score": "33.75"
+    },
+    {
+      "team_id": 17019651,
+      "team_name": "gurume",
+      "submission_date": "2026-10-20T01:56:25.773333300Z",
+      "score": "33.61"
+    },
+    {
+      "team_id": 15531975,
+      "team_name": "Sanjay Dutt",
+      "submission_date": "2026-04-17T04:08:32.356666700Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 15494357,
+      "team_name": "Progress",
+      "submission_date": "2026-10-20T01:27:58.513333300Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 15590761,
+      "team_name": "Seok, Jeongeum",
+      "submission_date": "2026-10-20T10:55:24.680Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 16739687,
+      "team_name": "Majid Aleissa",
+      "submission_date": "2026-10-09T22:50:23.346666700Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 16854312,
+      "team_name": "rock paper scissors",
+      "submission_date": "2026-10-18T14:40:45.163333300Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 16782493,
+      "team_name": "Team Alicia",
+      "submission_date": "2026-10-20T03:42:41.373333300Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 15495702,
+      "team_name": "taopy2",
+      "submission_date": "2026-10-20T03:46:34.956666700Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 17045463,
+      "team_name": "LIU PEIWANG",
+      "submission_date": "2026-10-08T16:49:06.600Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 16767874,
+      "team_name": "T0m0t0m0 W",
+      "submission_date": "2026-10-20T15:00:53.036666700Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 17144552,
+      "team_name": "Mr.s",
+      "submission_date": "2026-10-18T08:40:25.276666700Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 17150543,
+      "team_name": "Jay Gautam",
+      "submission_date": "2026-10-20T13:38:56.736666700Z",
+      "score": "33.47"
+    },
+    {
+      "team_id": 15644304,
+      "team_name": "Joel Vetterlin",
+      "submission_date": "2026-10-19T11:55:25.263333300Z",
+      "score": "33.19"
+    },
+    {
+      "team_id": 15658284,
+      "team_name": "Nazura Wirayuda Tama",
+      "submission_date": "2026-09-05T15:51:46.560Z",
+      "score": "33.19"
+    },
+    {
+      "team_id": 16020042,
+      "team_name": "HongHanhjd",
+      "submission_date": "2026-10-18T06:49:24.676666700Z",
+      "score": "33.19"
+    },
+    {
+      "team_id": 15569841,
+      "team_name": "kakuteki",
+      "submission_date": "2026-10-16T02:25:46.150Z",
+      "score": "33.19"
+    },
+    {
+      "team_id": 15500458,
+      "team_name": "Renoir",
+      "submission_date": "2026-09-16T01:34:57.110Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 15650935,
+      "team_name": "MadrARC",
+      "submission_date": "2026-10-03T20:49:25.103333300Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 16511189,
+      "team_name": "suyc24",
+      "submission_date": "2026-09-20T12:12:36.860Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 15494594,
+      "team_name": "kglctf",
+      "submission_date": "2026-10-20T14:10:35.756666700Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 15523080,
+      "team_name": "Grigoryan Sergey",
+      "submission_date": "2026-10-18T22:05:26.783333300Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 16582475,
+      "team_name": "jkatdare",
+      "submission_date": "2026-10-20T00:01:42.203333300Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 16386527,
+      "team_name": "Søren Ravn Andersen",
+      "submission_date": "2026-10-04T10:01:15.960Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 16541133,
+      "team_name": "SireeshLimbu",
+      "submission_date": "2026-10-17T10:51:54.090Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 16483533,
+      "team_name": "zentropy",
+      "submission_date": "2026-10-20T03:15:35.830Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 15633925,
+      "team_name": "Disgon",
+      "submission_date": "2026-10-20T05:56:21.160Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 17012809,
+      "team_name": "zheng bao",
+      "submission_date": "2026-10-08T16:28:59.190Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 15609484,
+      "team_name": "Mohamed Mahmoud Amar",
+      "submission_date": "2026-10-20T04:25:49.266666700Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 17032493,
+      "team_name": "yuchang yu",
+      "submission_date": "2026-10-15T20:13:53.420Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 16885632,
+      "team_name": "harshakalluri14",
+      "submission_date": "2026-10-20T00:13:31.313333300Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 15962641,
+      "team_name": "KaggleARC",
+      "submission_date": "2026-10-20T14:26:11.966666700Z",
+      "score": "33.06"
+    },
+    {
+      "team_id": 15516636,
+      "team_name": "john",
+      "submission_date": "2026-07-11T06:36:21.430Z",
+      "score": "32.78"
+    },
+    {
+      "team_id": 16246272,
+      "team_name": "Matija L & Zhongwei W & Fususu",
+      "submission_date": "2026-10-12T03:22:02.446666700Z",
+      "score": "32.78"
+    },
+    {
+      "team_id": 15915225,
+      "team_name": "Golden Banana",
+      "submission_date": "2026-08-11T16:53:50.920Z",
+      "score": "32.78"
+    },
+    {
+      "team_id": 16440805,
+      "team_name": "fortheatlantic",
+      "submission_date": "2026-08-24T21:06:13.413333300Z",
+      "score": "32.78"
+    },
+    {
+      "team_id": 16663711,
+      "team_name": "thwaitsusa2",
+      "submission_date": "2026-10-20T05:24:25.900Z",
+      "score": "32.78"
+    },
+    {
+      "team_id": 15497207,
+      "team_name": "Tony Li",
+      "submission_date": "2026-10-20T17:53:01.520Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15494362,
+      "team_name": "SVG",
+      "submission_date": "2026-04-16T06:23:57.470Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15520034,
+      "team_name": "Kamado Tanjiro",
+      "submission_date": "2026-04-17T05:42:55.006666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15492775,
+      "team_name": "Mathurin Ache",
+      "submission_date": "2026-10-20T00:30:48.823333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15520038,
+      "team_name": "[a-z A-Z] [1-9]",
+      "submission_date": "2026-04-16T06:23:30.873333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15531109,
+      "team_name": "zigo",
+      "submission_date": "2026-09-19T17:13:09.660Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15652647,
+      "team_name": "PEI HAOYU 0805",
+      "submission_date": "2026-04-22T03:04:35.706666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15510100,
+      "team_name": "Tshithihi",
+      "submission_date": "2026-10-18T16:15:17.946666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16117749,
+      "team_name": "Ajay_Rao_43",
+      "submission_date": "2026-06-28T07:09:23.706666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15494530,
+      "team_name": "Snow",
+      "submission_date": "2026-10-20T10:09:06.646666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16029705,
+      "team_name": "AAElter",
+      "submission_date": "2026-06-12T04:59:34.110Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15488123,
+      "team_name": "Breno & Sebastian",
+      "submission_date": "2026-10-09T21:39:46.726666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15626632,
+      "team_name": "ulankaggle",
+      "submission_date": "2026-08-19T08:25:50.850Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15500647,
+      "team_name": "Yasser Othman",
+      "submission_date": "2026-10-19T10:22:46.396666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15612166,
+      "team_name": "Dinesh kumar Thiyagarajan",
+      "submission_date": "2026-10-12T15:47:36.726666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16610365,
+      "team_name": "wuwuwu",
+      "submission_date": "2026-10-19T13:42:36.653333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16569914,
+      "team_name": "Gigachat agi",
+      "submission_date": "2026-10-20T11:18:41.160Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15511805,
+      "team_name": "Ryan Chen",
+      "submission_date": "2026-09-04T06:29:40.333333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15490544,
+      "team_name": "DePie",
+      "submission_date": "2026-10-20T01:15:15.553333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16690555,
+      "team_name": "Shivam Sharma",
+      "submission_date": "2026-09-01T04:48:11.053333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16764486,
+      "team_name": "Soham",
+      "submission_date": "2026-09-15T02:44:56.210Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15496434,
+      "team_name": "Rustam Bazarbayev",
+      "submission_date": "2026-10-19T02:34:30.273333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15569558,
+      "team_name": "Kaiser",
+      "submission_date": "2026-10-14T23:08:55.946666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16811683,
+      "team_name": "Nguyễn Công Tuấn",
+      "submission_date": "2026-10-20T08:56:13.943333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16461884,
+      "team_name": "Silhouette",
+      "submission_date": "2026-09-29T03:31:58.966666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16495313,
+      "team_name": "K Bala Murugan AIML",
+      "submission_date": "2026-09-24T17:31:13.250Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15565200,
+      "team_name": "BeaconTwins",
+      "submission_date": "2026-10-20T00:23:00.156666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16272408,
+      "team_name": "shineef",
+      "submission_date": "2026-10-20T00:01:01.943333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16968118,
+      "team_name": "Zack McGinnis",
+      "submission_date": "2026-10-19T12:14:03.413333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16586096,
+      "team_name": "Rengarajan G",
+      "submission_date": "2026-10-04T16:05:49.243333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15825786,
+      "team_name": "Kragglenote2 Forwork",
+      "submission_date": "2026-10-20T06:08:44.623333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15495422,
+      "team_name": "tf",
+      "submission_date": "2026-10-20T00:48:47.103333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16904634,
+      "team_name": "Amaan",
+      "submission_date": "2026-10-20T23:30:31.440Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 17044281,
+      "team_name": "dolphin52p",
+      "submission_date": "2026-10-08T08:46:15.816666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 17041488,
+      "team_name": "Zihao Li",
+      "submission_date": "2026-10-09T10:47:54.783333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16828317,
+      "team_name": "Kydyrbek Kozykorpesh",
+      "submission_date": "2026-10-19T14:28:25.393333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 17047655,
+      "team_name": "todd lewisy",
+      "submission_date": "2026-10-19T06:15:11.286666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16408694,
+      "team_name": "Krizsó Gergely",
+      "submission_date": "2026-10-14T00:00:39.520Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 17055431,
+      "team_name": "Sachith7",
+      "submission_date": "2026-10-20T14:48:05.643333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15486749,
+      "team_name": "Ali",
+      "submission_date": "2026-10-18T21:19:08.696666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 17075057,
+      "team_name": "Mengfei Li",
+      "submission_date": "2026-10-20T05:51:13.316666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15921637,
+      "team_name": "Mathemortician",
+      "submission_date": "2026-10-19T23:58:12.850Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16890607,
+      "team_name": "Bin.Han",
+      "submission_date": "2026-10-20T01:21:45.570Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16471527,
+      "team_name": "Yam",
+      "submission_date": "2026-10-19T16:52:47.723333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 15874444,
+      "team_name": "Praxel",
+      "submission_date": "2026-10-20T00:07:32.413333300Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16396458,
+      "team_name": "David Cao",
+      "submission_date": "2026-10-20T11:21:00.446666700Z",
+      "score": "32.64"
+    },
+    {
+      "team_id": 16440610,
+      "team_name": "ACoder",
+      "submission_date": "2026-10-20T00:57:05.176666700Z",
+      "score": "32.50"
+    },
+    {
+      "team_id": 16082520,
+      "team_name": "JIAWEILI0001",
+      "submission_date": "2026-10-14T16:17:50.760Z",
+      "score": "32.50"
+    },
+    {
+      "team_id": 16020100,
+      "team_name": "Kenj #2",
+      "submission_date": "2026-10-16T17:03:59.173333300Z",
+      "score": "32.50"
+    },
+    {
+      "team_id": 15543568,
+      "team_name": "Chew Kok Wah",
+      "submission_date": "2026-10-20T23:59:20.806666700Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 16351805,
+      "team_name": "aotiandragon",
+      "submission_date": "2026-06-24T04:11:22.843333300Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 16698139,
+      "team_name": "Kenneth Lie",
+      "submission_date": "2026-08-31T06:14:46.316666700Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 15488778,
+      "team_name": "Kenleung Leung",
+      "submission_date": "2026-10-20T22:44:34.580Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 16802538,
+      "team_name": "Birdman",
+      "submission_date": "2026-10-14T08:31:29.536666700Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 16677384,
+      "team_name": "Vignesh A",
+      "submission_date": "2026-10-20T00:20:38.666666700Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 16994199,
+      "team_name": "Braxton Mensah",
+      "submission_date": "2026-10-12T23:52:26.890Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 17057929,
+      "team_name": "oumei hao",
+      "submission_date": "2026-10-20T01:17:35.080Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 17011119,
+      "team_name": "Ishan Karnick",
+      "submission_date": "2026-10-20T03:16:46.686666700Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 17027469,
+      "team_name": "darasty",
+      "submission_date": "2026-10-20T00:01:54.113333300Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 15487246,
+      "team_name": "Giba",
+      "submission_date": "2026-10-20T00:20:01.586666700Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 16488216,
+      "team_name": "sml0820",
+      "submission_date": "2026-10-20T22:45:15.786666700Z",
+      "score": "32.36"
+    },
+    {
+      "team_id": 15517102,
+      "team_name": "IC2",
+      "submission_date": "2026-06-10T19:13:41.176666700Z",
+      "score": "32.22"
+    },
+    {
+      "team_id": 15500980,
+      "team_name": "today",
+      "submission_date": "2026-10-20T13:07:29.980Z",
+      "score": "32.22"
+    },
+    {
+      "team_id": 15493126,
+      "team_name": "theredbluepill",
+      "submission_date": "2026-05-25T06:27:11.540Z",
+      "score": "32.22"
+    },
+    {
+      "team_id": 15660738,
+      "team_name": "Ahmet Pamuk",
+      "submission_date": "2026-08-07T15:16:18.323333300Z",
+      "score": "32.22"
+    }
+  ],
+  "next_page_token": "CfDJ8JDwKpgsc5hJpcljKjpYpOHw1Ms72n-97SQDGA50bJfvmxbiRbOW4O2miJzPRHFlE8b6m0s2s_aRgbsy1X_XvH4U-w"
+}

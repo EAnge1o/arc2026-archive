@@ -1,0 +1,32 @@
+{
+  "split": "val",
+  "tasks": 120,
+  "solved": 0,
+  "signals_all": {
+    "cropped": 23,
+    "palette_changed": 53,
+    "fewer_colors": 40,
+    "fewer_objects": 48,
+    "same_shape": 81,
+    "palette_preserved": 67,
+    "more_objects": 47,
+    "reshaped": 16,
+    "same_histogram": 11,
+    "more_colors": 11,
+    "identity": 1
+  },
+  "signals_unsolved": {
+    "cropped": 23,
+    "palette_changed": 53,
+    "fewer_colors": 40,
+    "fewer_objects": 48,
+    "same_shape": 81,
+    "palette_preserved": 67,
+    "more_objects": 47,
+    "reshaped": 16,
+    "same_histogram": 11,
+    "more_colors": 11,
+    "identity": 1
+  },
+  "near_miss_families": {}
+}

@@ -1,0 +1,183 @@
+--- upstream/ref/duck-harness/ARC3-Inference/inference/framework/solver.py
++++ ours/src/arc3/ARC3-Inference/inference/framework/solver.py
+@@ -5,7 +5,6 @@
+ import asyncio
+ import contextlib
+ import copy
+-import functools
+ import html
+ import json
+ import os
+@@ -13,7 +12,6 @@
+ import subprocess
+ import threading
+ import time
+-from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import dataclass, field
+ from datetime import datetime
+ from pathlib import Path
+@@ -22,6 +20,7 @@
+ import arcengine
+ import taaf.game
+ from taaf.solver import Solver
++from taaf.support import spawn_daemon_future
+ 
+ from inference.agent.action_names import (
+     to_engine_action,
+@@ -57,6 +56,7 @@
+ 
+ ANALYZER_RETRY_BACKOFF_SECONDS = 1.0
+ DEFAULT_CANCEL_DRAIN_TIMEOUT_SECONDS = 120.0
++DEFAULT_GAME_HARD_STOP_GRACE_S = 300.0
+ _LOCAL_SERVER_PROCESS_ENV_KEYS = (
+     "LOCAL_ANALYZER_API_KEY",
+     "OPENAI_API_KEY",
+@@ -65,6 +65,18 @@
+     "LOCAL_ANALYZER_PROVIDER",
+     "OPENAI_PROVIDER",
+ )
++
++
++async def _wait_bounded(future: asyncio.Future[Any], timeout_s: float) -> bool:
++    """Wait at most ``timeout_s`` for ``future``; True when it finished.
++
++    ``asyncio.wait_for`` cannot bound an executor future: once the worker
++    thread is running the future refuses cancellation, so ``wait_for`` waits
++    for the thread instead of the clock. ``asyncio.wait`` returns on the clock
++    and leaves the future to finish (or not) on its own.
++    """
++    done, _pending = await asyncio.wait({future}, timeout=max(0.0, float(timeout_s)))
++    return future in done
+ 
+ 
+ @dataclass
+@@ -771,6 +783,7 @@
+         default=DEFAULT_WHEELHOUSE_STAMP_TEXT, repr=False
+     )
+     cancel_drain_timeout_s: float = DEFAULT_CANCEL_DRAIN_TIMEOUT_SECONDS
++    game_hard_stop_grace_s: float = DEFAULT_GAME_HARD_STOP_GRACE_S
+     analyzer_factory: AnalyzerFactory | None = field(
+         default=None, repr=False, compare=False
+     )
+@@ -799,11 +812,6 @@
+         repr=False,
+         compare=False,
+     )
+-    # Custom pool sized to self.concurrency: asyncio.to_thread routes onto
+-    # Python's default executor, capped at min(32, cpu+4) — which would
+-    # silently cap real concurrency below self.concurrency.
+-    _worker_pool: ThreadPoolExecutor | None = field(default=None, init=False, repr=False, compare=False)
+-
+     def __getstate__(self) -> dict[str, Any]:
+         state = self.__dict__.copy()
+         state["analyzer_factory"] = None
+@@ -815,7 +823,6 @@
+         state.pop("_local_server_base_url", None)
+         state.pop("_local_servers", None)
+         state.pop("_local_server_original_env", None)
+-        state.pop("_worker_pool", None)
+         return state
+ 
+     def __setstate__(self, state: dict[str, Any]) -> None:
+@@ -828,7 +835,6 @@
+         self._local_server_base_url = ""
+         self._local_servers = []
+         self._local_server_original_env = {}
+-        self._worker_pool = None
+ 
+     def __deepcopy__(self, memo: dict[int, Any]) -> "HarnessSolver":
+         cls = type(self)
+@@ -881,40 +887,60 @@
+     def _setup(self) -> None:
+         if self.start_local_server:
+             self._start_local_servers()
+-        self._worker_pool = ThreadPoolExecutor(
+-            max_workers=max(1, int(self.concurrency)),
+-            thread_name_prefix="harness-game",
+-        )
+ 
+     def _teardown(self) -> None:
+         if self._local_server_started:
+             self._stop_local_servers()
+-        if self._worker_pool is not None:
+-            self._worker_pool.shutdown(wait=False)
+-            self._worker_pool = None
+ 
+     async def _run_games(self, games: list[taaf.game.Game]) -> None:
+         self._stop_event.clear()
+         semaphore = asyncio.Semaphore(max(1, int(self.concurrency)))
+         pass_indices_by_game_id: dict[str, int] = {}
+         loop = asyncio.get_running_loop()
+-        pool = self._worker_pool
+-
+-        async def run_one(index: int, pass_index: int, game: taaf.game.Game) -> None:
++
++        async def run_one_bounded(
++            index: int, pass_index: int, game: taaf.game.Game
++        ) -> None:
++            """Hard wall-clock ceiling for a single game.
++
++            ``max_runtime_s_per_game`` is only observed between analyzer steps
++            inside the worker thread, so one blocked call there can pin that
++            thread forever and the ``gather`` below would never return. Bound
++            the await as well: a stuck worker then becomes a lost thread
++            instead of a lost session.
++            """
+             async with semaphore:
+                 args = (game, index, pass_index, self._local_server_for_game_index(index))
+-                if pool is not None:
+-                    await loop.run_in_executor(pool, functools.partial(self._play_one, *args))
+-                else:
+-                    # _setup wasn't called (direct test invocation).
+-                    await asyncio.to_thread(self._play_one, *args)
++                future = spawn_daemon_future(loop, self._play_one, *args)
++                limit = self.max_runtime_s_per_game
++                if limit is None:
++                    await future
++                    return
++                budget = float(limit) + max(0.0, float(self.game_hard_stop_grace_s))
++                if await _wait_bounded(future, budget):
++                    with contextlib.suppress(Exception):
++                        future.result()
++                    return
++                run = game.game_run
++                label = getattr(run, "game_id", None) or str(index)
++                print(
++                    f"[HarnessSolver] game {label!r} exceeded {budget:.0f}s of wall "
++                    "clock; abandoning its worker and continuing",
++                    flush=True,
++                )
++                finalize = spawn_daemon_future(loop, self._finish_after_timeout, game)
++                if not await _wait_bounded(finalize, min(60.0, budget)):
++                    print(
++                        f"[HarnessSolver] game {label!r} could not be finalized in time",
++                        flush=True,
++                    )
+ 
+         tasks: list[asyncio.Task[None]] = []
+         for index, game in enumerate(games):
+             game_id = game.game_run.game_id if game.game_run is not None else str(index)
+             pass_index = pass_indices_by_game_id.get(game_id, 0)
+             pass_indices_by_game_id[game_id] = pass_index + 1
+-            tasks.append(asyncio.create_task(run_one(index, pass_index, game)))
++            tasks.append(asyncio.create_task(run_one_bounded(index, pass_index, game)))
+         try:
+             await asyncio.gather(
+                 *(asyncio.shield(task) for task in tasks), return_exceptions=True
+@@ -1275,3 +1301,16 @@
+         if run.final_score is None:
+             with contextlib.suppress(Exception):
+                 run.final_score = run._compute_final_score()
++
++    def _finish_after_timeout(self, game: taaf.game.Game) -> None:
++        run = game.game_run
++        if run is None or run.final_score is not None:
++            return
++        run.solver_note = "hard wall-clock limit reached; worker abandoned"
++        if run.state == "playing":
++            run.state = "crashed"
++        with contextlib.suppress(Exception):
++            game.finish_game()
++        if run.final_score is None:
++            with contextlib.suppress(Exception):
++                run.final_score = run._compute_final_score()

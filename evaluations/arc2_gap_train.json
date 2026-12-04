@@ -1,0 +1,35 @@
+{
+  "split": "train",
+  "tasks": 1000,
+  "solved": 29,
+  "signals_all": {
+    "scaled_or_tiled": 64,
+    "palette_preserved": 521,
+    "more_objects": 426,
+    "same_shape": 682,
+    "palette_changed": 479,
+    "fewer_colors": 230,
+    "fewer_objects": 331,
+    "more_colors": 221,
+    "reshaped": 72,
+    "same_histogram": 119,
+    "cropped": 182
+  },
+  "signals_unsolved": {
+    "scaled_or_tiled": 60,
+    "palette_preserved": 504,
+    "more_objects": 425,
+    "same_shape": 664,
+    "palette_changed": 465,
+    "fewer_colors": 222,
+    "fewer_objects": 320,
+    "more_colors": 218,
+    "reshaped": 71,
+    "same_histogram": 105,
+    "cropped": 174
+  },
+  "near_miss_families": {
+    "symmetry_color": 1,
+    "recolor_by_rank": 1
+  }
+}

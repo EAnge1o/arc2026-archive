@@ -1,0 +1,46 @@
+--- upstream/ref/duck-harness/tufa-arc-agi-framework/src/taaf/support.py
++++ ours/src/arc3/tufa-arc-agi-framework/src/taaf/support.py
+@@ -3,8 +3,42 @@
+ import json
+ import os
+ import pickle
++import threading
+ from pathlib import Path
+-from typing import Any
++from typing import Any, Callable
++
++
++def spawn_daemon_future(
++    loop: Any, func: Callable[..., Any], *args: Any
++) -> Any:
++    """Run ``func(*args)`` in a daemon thread; return an awaitable future.
++
++    Used for work that may be abandoned on a deadline. ``asyncio.run`` shuts
++    the default executor down and joins its threads, and the interpreter joins
++    non-daemon threads at exit, so a blocked call on either would stall
++    shutdown. A daemon thread is joined by neither: the caller can stop
++    waiting and the process can still exit.
++
++    The future resolves on ``loop``; it is left pending when abandoned.
++    """
++    future = loop.create_future()
++
++    def _settle(setter: Callable[[Any], None], value: Any) -> None:
++        if not future.done():
++            setter(value)
++
++    def _runner() -> None:
++        try:
++            result = func(*args)
++        except BaseException as exc:  # noqa: BLE001 - forwarded to the loop
++            loop.call_soon_threadsafe(_settle, future.set_exception, exc)
++        else:
++            loop.call_soon_threadsafe(_settle, future.set_result, result)
++
++    threading.Thread(
++        target=_runner, name="taaf-bounded-call", daemon=True
++    ).start()
++    return future
+ 
+ 
+ def atomic_json_dump(obj: Any, path: Path) -> None:
